@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malayalam Font Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+Malayalam:wght@400;500;700&family=Chilanka&family=Manjari:wght@400;700&family=Dyuthi&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EC;--ink:#1F1B4D;--mute:#5A5790;--line:#E3DDF5;--acc:#7B5CFA;--red:#FF5A5F;--yel:#FFC93C;--teal:#12B5A6;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Malayalam","Poppins",system-ui,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#231A6B 0%,#5B3FD9 55%,#C23F7E 100%);padding-bottom:110px}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9}
+.b1{width:280px;height:280px;background:var(--yel);right:-70px;top:-90px;opacity:.9}
+.b2{width:170px;height:170px;background:var(--red);left:-50px;bottom:40px;opacity:.85}
+.b3{width:90px;height:90px;background:var(--teal);right:34%;bottom:26px}
+.ghost{position:absolute;font:700 220px/1 Manjari,sans-serif;color:rgba(255,255,255,.07);user-select:none;pointer-events:none}
+.g1{left:42%;top:30px}.g2{right:4%;bottom:-40px;font-size:260px}
+.top{position:relative;display:flex;align-items:center;gap:12px;padding:22px 0}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--yel);color:var(--ink);display:flex;align-items:center;justify-content:center;font:700 26px Manjari,sans-serif}
+.brand{font:700 19px Poppins,sans-serif}
+.grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font:600 12px Poppins,sans-serif;letter-spacing:.08em;padding:7px 14px;border-radius:999px}
+h1{margin:18px 0 12px;font-size:clamp(32px,5.2vw,56px);line-height:1.18;font-weight:700}
+h1 span{color:var(--yel)}
+.lead{margin:0 0 22px;font:18px/1.55 Poppins,sans-serif;color:#E7E3FF;max-width:540px}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 16px;font:500 14px Poppins,sans-serif}
+.chip b{display:block;font-size:24px;font-weight:700;color:var(--yel);line-height:1.1}
+/* upload card */
+.up{background:#fff;color:var(--ink);border-radius:26px;padding:16px;box-shadow:0 30px 60px rgba(20,10,70,.35)}
+#drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:250px;border:2.5px dashed var(--acc);border-radius:18px;background:#F7F4FF;cursor:pointer;text-align:center;padding:24px}
+#drop.over{background:#EAE3FF;border-color:var(--red)}
+#drop:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#drop .ic{width:66px;height:66px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+#drop strong{font:600 18px Poppins,sans-serif}
+.pct{font-size:.85rem;color:var(--mute)}
+.pick{margin-top:8px;background:var(--red);color:#fff;font:600 15px Poppins,sans-serif;padding:11px 26px;border-radius:12px}
+/* workspace */
+.work{position:relative;margin:-70px auto 0;background:#fff;border-radius:26px;padding:26px;box-shadow:0 18px 44px rgba(31,27,77,.14);min-height:120px}
+#status{margin:0;color:var(--mute);font:500 15px Poppins,sans-serif}
+#crop{margin-top:16px}
+#crop p.sub{margin:0 0 12px;color:var(--mute);font-size:15px}
+#stage{position:relative;display:inline-block;max-width:100%;touch-action:none;cursor:crosshair;user-select:none;line-height:0;border:1px solid var(--line);background:#fff;overflow:hidden;border-radius:12px}
+#stage img{display:block;max-width:100%;max-height:420px;-webkit-user-drag:none}
+.hit{position:absolute;border:2px dashed rgba(255,201,60,.95);background:rgba(255,201,60,.08);cursor:pointer;z-index:2;touch-action:none}
+.hit.on{border:2px solid var(--yel);background:rgba(255,201,60,.22)}
+#sel{position:absolute;z-index:1;border:2px solid var(--yel);background:rgba(255,201,60,.15);box-shadow:0 0 0 9999px rgba(31,27,77,.5);pointer-events:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:600 15px Poppins,sans-serif;padding:12px 24px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h2{font-size:28px;margin:6px 0 4px;line-height:1.25}
+#rh{margin-top:26px}
+#res{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(31,27,77,.08)}
+.card img{width:100%;height:150px;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.card div{padding:12px 16px}
+.card a{color:var(--ink);font:600 16px Poppins,sans-serif;text-decoration:none}
+.card a:hover{text-decoration:underline;color:var(--acc)}
+.bar{height:7px;border-radius:4px;background:#EEEAF8;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--acc))}
+/* sections */
+.sec{padding:60px 0 6px}
+.eyebrow{font:600 13px Poppins,sans-serif;letter-spacing:.1em;color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.st{background:var(--ink);color:#fff;border-radius:20px;padding:24px}
+.st b{display:flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;font:700 18px Poppins,sans-serif;margin-bottom:12px}
+.st strong{font-size:20px}
+.st p{margin:6px 0 0;color:#D5D2F2;font:14px/1.5 Poppins,sans-serif}
+#recent{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+.rc{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(31,27,77,.09);border:1px solid var(--line)}
+.rc img{width:100%;height:140px;object-fit:cover;display:block;background:#EFEAFF}
+.rc div{padding:12px 14px;font:600 15px Poppins,sans-serif}
+.rc:hover div{color:var(--acc)}
+.cta{margin:50px 0 0;background:var(--yel);border-radius:28px;padding:34px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta h3{margin:0 0 4px;font-size:26px}
+.cta p{margin:0;font:15px Poppins,sans-serif;color:#3B3568;max-width:560px}
+.cta a{background:var(--ink);color:#fff;text-decoration:none;font:600 15px Poppins,sans-serif;padding:14px 26px;border-radius:14px}
+.foot{padding:30px 0 40px;color:var(--mute);font:14px Poppins,sans-serif;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="ghost g1" aria-hidden="true">അ</div><div class="ghost g2" aria-hidden="true">ക</div>
+  <div class="wrap">
+    <div class="top"><div class="logo">അ</div><div class="brand">Baiju Design</div></div>
+    <div class="grid">
+      <div>
+        <span class="tag">MALAYALAM FONT FINDER</span>
+        <h1>ഈ ഫോണ്ട് ഏതാണ്? <span>ചിത്രം ഇടൂ, കണ്ടെത്താം.</span></h1>
+        <p class="lead">Upload a picture of Malayalam lettering, select the word, and see the most similar fonts from the Baiju Design library.</p>
+              </div>
+      <div class="up">
+        <div id="drop" tabindex="0" role="button" aria-label="Upload an image">
+          <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+          <strong>Step 1: drop an image here</strong>
+          <span class="pct">ചിത്രം ഡ്രാഗ് ചെയ്ത് ഇടുക · or paste with Ctrl+V</span>
+          <span class="pick">Choose image</span>
+        </div>
+        <input id="file" type="file" accept="image/*" hidden>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="work">
+    <p id="status">Loading font library…</p>
+    <div id="crop" hidden>
+      <p class="sub"><strong>Step 2:</strong> drag a box around the word you want (for example one word from a poster). Then press <strong>Search</strong>. / വേണ്ട വാക്കിന് ചുറ്റും ഡ്രാഗ് ചെയ്യുക, ശേഷം Search അമർത്തുക.</p>
+      <div id="stage"><img id="query" alt="Your uploaded image" draggable="false"><div id="sel"></div></div>
+      <div class="btns"><button id="go" class="main">Search</button><button id="all">Use whole image</button></div>
+    </div>
+    <h2 id="rh" hidden>Most similar fonts</h2>
+    <div id="res"></div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h2>മൂന്ന് ലളിതമായ ഘട്ടങ്ങൾ</h2>
+    <div class="steps">
+      <div class="st"><b style="background:#FF5A5F">1</b><strong>Upload</strong><p>Add a poster, screenshot or photo with Malayalam lettering.</p></div>
+      <div class="st"><b style="background:#FFC93C;color:#1F1B4D">2</b><strong>Select the letters</strong><p>Drag a box around just the word, then press Search.</p></div>
+      <div class="st"><b style="background:#12B5A6">3</b><strong>See similar fonts</strong><p>Open the blog post for each match to read about the font.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow">NEW IN THE LIBRARY</div>
+    <h2>പുതുതായി ചേർത്ത ഫോണ്ടുകൾ</h2>
+    <div id="recent"></div>
+  </div>
+
+  <div class="cta">
+    <div><h3>ഫോണ്ട് കണ്ടെത്താനായില്ലേ?</h3><p>Matches come from the fonts featured on baijudesign.com. If yours is missing, send us the image and we may write about it next.</p></div>
+    <a href="https://www.baijudesign.com" target="_blank" rel="noopener">Visit the blog</a>
+  </div>
+  <div class="foot"><span>Results are similar fonts, not guaranteed exact matches.</span><span>baijudesign.com</span></div>
+</div>
+<script>
+// [short name, blog path, image ids]. Ids are shortened: "ea70b0_" prefix and "~mv2" are added by code. Newest posts first.
+const C=[
+["FSL Malabar (മലബാർ)","/post/malayalam-font-fsl-malabar","db55650cb28b4c22a4c1b022481c5cfa.webp,4d80d482ad61419bb42ff6e0f2fc692e.webp,8c03cd9f17ef4f6b88ad7003609ea90f.webp,5bf215384e724b1e85c71c9119537f36.webp,6dd90ba38b3c4ee28195c6187e239b64.webp,77ab204085404f96894329100e4689bf.webp,3b190c89b170490d95d44a2a1df4a5b7.webp,3d742ebdf6f34116b9c0db78b8ef5442.webp,b049e16f03b94ce480419383156ce946.webp","d864b8aff75f4a9da26a6c1f507ee88c.webp"],
+["FKL Ghanam (ഘനം)","/post/malayalam-font-fkl-ghanam","200d7b114296465793fa93b35cd2a107.webp,895589034d2145a488abdb2072c9b5f4.webp,149949c889184866b4fde1081cb1e1e4.webp,93ada78c667847a39cace338513ed2f1.webp,c56ebc4321394f1f94ed6b085e3d3bab.webp,26ee29ca0c9b4c339d58707cbd4a1b63.webp,9fcfbc666d694a058c850fd6cbfcb048.webp,69aea9df0aa24e3b9bc3529e72aba4b1.webp","5ca8e1d8437d440cb9ef1cdf6949d62f.webp"],
+["Sudheer ML 057","/post/malayalam-font-sudheer-ml-057","118fb1b451d14f87b2c3248875b9603f.webp,b121cff89d9e4a0cbe17f99e4db68344.webp,4a925a9679464692be6c857cbd12a279.webp,e74e5335ff614b05a557379f71c61b26.webp","75b957a0f9d74ba2b86a180f1674f35e.webp"],
+["Sudheer ML 018 (Art)","/post/malayalam-art-font-sudheer-ml-018","77a6922722ef4877afaec2cc3ee9adf3.webp,cb2291132a8e4ecf985cc4e690fc5dc3.webp,7e3126a4d88541b5af15ed9799692067.webp,7b50720e42164d2d806be9d613730de7.webp"],
+["ML KV Fasna (ഫസ്ന)","/post/malayalam-font-ml-kv-fasna","cc8d2ccd263643cebeca9b34658ac32d.webp,4acb7157181a49cc96e65352c860eca6.webp,3a54db38676b41f2952c905af735327d.webp,935cde8b58da40b693d3f2d2dbe571fc.webp,e4d37d80428e4f5688601b207dc28d84.webp"],
+["ML KV Glow (ഗ്ളോ)","/post/malayalam-font-ml-kv-glow","c9a50a21700d4c09b7c0b72e789c152e.webp,1ecebfbc413d4aff88f60891f4cd3c02.webp,e3be06549f5946318abe99d04572442b.webp,c55f8724b72449e29ab7eb621a340df2.webp,596a43eae16446ce97534fad6dbc2df7.webp"],
+["ML KV Chandralekha (ചന്ദ്രലേഖ)","/post/malayalam-font-ml-kv-chandralekha","268037f83f4449d58e542d8877bfb0de.webp,c994390867c94dbf9aa149398ea438ce.webp,cc5dc53de8bf494591a5c20bf780c3e3.webp,2987065322594d74ade1e64deae4bcbb.webp"],
+["GH Thaarakam (താരകം)","/post/malayalam-font-gh-thaarakam","083f9007a44842dba44e0ea6a19690a2.webp,f226858245054db88c06aec68c22f2d2.webp,071b89ba8ee64cd3a96c5137bf77926a.webp,1401ac463920435bb34de01e07c4542e.webp"],
+["Nupuram Calligraphy","/post/free-malayalam-font-nupuram-calligraphy","65d841faa486462d8730d09967dc7e67.webp,246c4037c29e4a3d9133d5d2c821bdd8.webp,a922284d32e349e3bd475bad462f845e.webp,c1e0c7a243ab4c788f51f88739054f68.webp"],
+["Chilanka (ചിലങ്ക)","/post/free-malayalam-font-chilanka","f120be5a270d45c0a95c1c260c8ec8d1.webp,caeeb11696f44f74a1e803555abe57d1.webp,6149ac4ed51944ce9b925e7a92fccb75.webp,fe5081322ff74534b294446eda5d091c.webp"],
+["Sudheer ML055","/post/malayalam-font-sudheer-ml055","dec7b421efa5408cb1c38432c9e56b2c.webp,d7c09fbceb8a4909b7e121424e4ac2b0.webp,884acfe38dc345d59f58d16f0684093d.webp,fa34a97dcd9340a7b90317db039de032.webp"],
+["FM Thannimathan (തണ്ണിമത്തൻ)","/post/malayalam-font-fm-thannimathan","abc6322c6a11450290ffabe59c217db2.jpg"],
+["RIT Bahadur (ബഹദൂർ)","/post/rit-bahadur-freemalayalam-unicode-font","06c7117538f847a6b2d25f33269be3fb.jpg,76874369c81b4e86a3df968f8213317c.webp,a74d05ffa4194082880d1e00077eb7ec.jpg"],
+["TA-Mizhav (മിഴാവ്)","/post/ta-mizhav-malayalam-free-unicode-font","a707373d21f34e6c8064ca4fdcb62844.jpg"],
+["Atham (അത്തം)","/post/free-malayalam-font-atham","5a17d06982ce4f4d88ca583a288ef513.jpg"],
+["FN-Nayana (നയന)","/post/new-malayalam-font-fn-nayana","4ad7a091b18b496180eb98c279d1393b.jpg"],
+["FN Garima","/post/new-malayalam-font-fn-garima","63f3ca2b5f2843c1bccee5a827512a30.jpg"],
+["FN Charutha","/post/new-malayalam-font-fn-charutha-unicode","48278b4bcf14415b8852ab7d581f16d5.jpg"],
+["FM Kazhcha","/post/new-malayalam-font-fm-kazhcha","61172b2d955f4a20a67f18a08100bad3.jpg"],
+["Nila","/post/a-malayalam-bilingual-font-nila","2491e85109024f798a389af2dbb65a5f.jpg"],
+["FKL-Chakram (ചക്രം)","/post/new-malayalam-font-fkl-chakram","52350aa47b24438b82c06853748b8ec3.webp"],
+["New & Fresh Art Fonts","/post/new-amp-fresh-malayalam-art-fonts","d338216db5c74e98a056da3c2351061c.webp"],
+["Bodhi Title Fonts","/post/new-fresh-malayalam-fonts-for-title-designs-from-bodhi","88e20fee6f25408bb9c97c27828672e5.webp"],
+["ML-KV Fonts (Veerankutty)","/post/malayalam-ml-kv-fonts-by-veerankutty","eeddc790adc84187a83c4afefb7f3337.png"],
+["FKL-Greeshmam (ഗ്രീഷ്മം)","/post/malayalam-font-fkl-greeshmam-ഗ-ര-ഷ-മ-മലയ-ള-ഫ-ണ-ട","54d7e7e3f48d4738b2050a55f7247adf.webp"],
+["FN-Peruma (പെരുമ)","/post/malayalam-font-ashan-s-മലയ-ള-ഫ-ണ-ട-fn-പ-ര-മ","f9f082e794d3465db52fcc17622b0a19.png"],
+["Font Kalloos Set","/post/malayalam-font-set-font-kalloos","25f10a0731dc4aa78c66ece47387255a.png"],
+["Ponnarival (പൊന്നരിവാൾ)","/post/malayalam-font-ponnarival-മലയ-ള-ഫ-ണ-ട-പ-ന-നര-വ-ൾ-unicode","3d35a7beef9941c098008523a25f4cb0.webp"],
+["RIT-Keram (കേരം)","/post/free-malayalam-font-rit-keram","ed884413ad534681b27c3f75c2387c76.webp"],
+["FM Sharkkara","/post/malayalam-fonts-8-set-fml-series-fm-sharkkara","b2ad647a45bd413884be4e6a456335b4.webp"],
+["TA-Kadal (കടൽ)","/post/new-malayalam-font-ta-kadal-unicode-font","5496920a9d4543e3a348f60486727371.webp"],
+["Vaidehi (വൈദ്ദേഹി)","/post/malayalam-font-മലയ-ള-ഫ-ണ-ട-വ-ദ-ദ-ഹ-download","33cad96c6c324acbaf837856cc17850d.webp"],
+["RIT-ALA (അല)","/post/free-malayalam-font-rit-ala-rit","e34634cc03fd4941a1b0ec0b1eebb1ee.jpg"],
+["Malayalam Art Fonts","/post/malayalam-art-fonts-മലയ-ളത-ത-ന-റ-ആർട-ട-ഫ-ണ-ട-കൾ","d0be95e8b4bd4ff496a84c89e13496dd.webp"],
+["Dyuthi (ധ്യുതി)","/post/free-malayalam-font-dyuthi-മലയ-ള-ഫ-ണ-ട-ധ-യ-ത","cd49fbb6c5e14b7cac9cce5e60d6f010.webp"],
+["RIT-Kutty (കുട്ടി)","/post/free-malayalam-font-rit-kutty-മലയ-ള-ഫ-ണ-ട-ക-ട-ട-ഫ-ണ-ട","2ec5e996f1fb4dcaaa135cb837808a47.webp"],
+["Arima","/post/free-malayalam-font-arima-മലയ-ള-ഫ-ണ-ട-arima","b31fb03cd075426a89dc1d12b1def930.webp"],
+["FSL Prakasham (പ്രകാശം)","/post/മലയ-ള-ഫ-ണ-ട-fsl-prakasham-പ-രക-ശ-handwritten-elegance-in-malayalam-amp-english","01af4f8b899848029afa85ee8c185e27.webp"],
+["MLTP-Thuruth (തുരുത്ത്)","/post/പ-ത-യ-മലയ-ള-ഫ-ണ-ട-mltp-thuruth-ത-ര-ത-ത-malayalam-font","abb66ef7c14448668c9279b5d3aaf418.webp"],
+["kaMAL Fonts","/post/kamal-fonts-വ-സ-മയമ-യ-12-ഫ-ണ-ട-കൾ","d181a470791d48d88fce79e73f4d6546.webp"],
+["Top 5 Ramadan Fonts","/post/top-5-free-ramadan-fonts","d6b6fc3ec77f4acc91c24ba7a21d830e.webp"],
+["ML Swathi","/post/ml-swathi-free-malayalam-font-download","4aa7b10e76b54c31abc005fc8f073bbd.webp"],
+["Mayamayooram (മായാമയൂരം)","/post/fontastic-foundryയ-ട-മ-യ-മയ-ര-മലയ-ളത-ത-ന-പ-ത-യ-ര-font","46e3e557e6484e32b9ea6417c6581e9c.webp"],
+["FSL-Biriyani (ബിരിയാണി)","/post/fsl-biriyani-malayalam-font","35743029f7314096b43a2da81ec779f1.webp,a7ffbe0ba24d447a9707167c90eb6236.webp,4d186ff1fd904da7937c8e3a2331c0b1.webp,a6fc649b4b8d495fb28cb086d0e8ec75.webp"],
+["Jasri (ജസ്‌രി)","/post/മലയ-ള-ഫ-ണ-ട-ജസ-ര-malayalam-font-jasri-download-now","21f5b7105e3b430b853a3cc7eeb3155c.webp,33027c9fb9234765815ccfc5155fa1b6.webp,175f66acf4e14d5f8e96e0aaa7de210c.webp,1d262ef7b34c4df6b8ac6d8c192b576b.webp,538bc95fb1784143995913d5ed4c02b0.webp,a3d9fa9b6eb841498210f94e4528e7f0.webp,d1824a65079f4a4094cb44d944544b25.webp"],
+["Vasantham (വസന്തം)","/post/തലക-ക-ട-ട-കൾക-ക-യ-പ-ത-യ-മലയ-ള-ഫ-ണ-ട-malayalam-font-vasantham","dbfd5f701ffd41778961a452af7ef75f.webp,4425c0d7c9cf4e6384b1f4b25eee5ead.webp,24a0b960fa834e15b8de6d154a48efa7.webp,9eaa824f31774fc382ace295a99614d8.webp,629c8cfca5b14248a97e2ebc2bbf30b2.webp,535243815f3e4833a1da6e08c327c8fc.webp,89f543736d6146e88ff255f5af62e46c.webp"],
+["Karumbi (കറുമ്പി)","/post/കറ-മ-പ-ഒര-ഫ-ര-മലയ-ള-ഫ-ണ-ട-karumbi-malayalam-font","4fa20dbffa0142619fa5879f1792732e.webp,e925a47b756748db9a74bb7b0527a43e.webp,a965ade750f2454a917b1e416bd126c6.webp,1e08e1eda9e34437adf479dce4879778.webp,778c5a12e0cb42fb8e109952f2b253f5.webp"],
+["ML-TA Anandhi (ആനന്ദി)","/post/malayalam-font-anandhi-free-download","d7bd6063e8cc40d5aaa027a0a54b4178.webp,f0877814971e4739ab7012995dd3f3ed.webp,33fd352be1c94f609c39ee26e6de1e84.webp,0afd1ca93f874dfa81991064bb1f50d6.webp,e6f3edce03494a588fd47c98da439583.webp,40d0fe2d3314465aa8bad3fef410b746.webp"],
+["ML-TA Malli (മല്ലി)","/post/malayalam-font-ml-ta-malli-free-download","09177eae07814d47a1188dfa84226b6a.webp,bf32d878823c457a8aff3c281bfdc2ca.webp,2855526355de4db2b9d35f665f49c218.webp,060ae1fcd2354efe927448fee10a289b.webp,ea006af139e344018164e73bfe0ac24b.webp,d3af6aa7e42c463f855847fd1442a50d.webp,bc70b204826d4466a56ff67893fe4386.webp,a5193aaaa87045fbb70b2e9568763b00.webp,4038a4293c194b5b832a29201fa6d144.webp"],
+["Ola (ഓല)","/post/മലയ-ളത-ത-ല-പ-ത-യ-സ-ഷ-ട-ഓല-malayalam-font-ola","b373bcaf94af473299f8015b909e4f46.webp,c128d95526664a25ae964fad226f8cdc.webp,c65b7a3323ca4b8eaa1623faa3d3a3c0.webp,fc57f2cee33a4dd9a8afe30d840c3c5f.webp,7a463ff209e14a8db268f78af642503d.webp,cd1178f9f5004ee9a778853ecd10cc1d.webp,35f4b4f6554e44c0adb73f30ab904edd.webp"],
+["A10 Mohanlal Font","/post/a10-mohanlal-font-free-download","06ab85e330ee4762ad4704841c5af302.webp,def6307c2b464588b9fe474d7e25c1be.webp,0d33816f27ab4c47a563c1b5ada769b1.webp,103f532c8d2a4806b385274981a0a8a1.webp,37918dc4597c45bc8baa64c35765c0e0.webp,eb79ae04d6da48798cd785c2e1200a67.png"],
+["RIT Ezhuthu Regular","/post/free-malayalam-font-rit-ezhuthu-regular","df46700acc5f4282b4bd36bf4b38725d.png"],
+["Lily (ലില്ലി)","/post/ല-ല-ല-മലയ-ള-ഫ-ണ-ട-കള-ട-പ-ത-മയ-ക-ക-ഒര-സ-ഷ-ട-malayalam-font-lily","00f2fca8d9224ab49fb6d3030f55bf74.webp,561a1b99a4644a9abdb7b72c093b8960.webp,94696e59d21b40338e7243eee9dfe2f8.webp,2553ba3534354f60a905862d76af08f9.webp,98bf367638a141ffa94f1793ea5d6b5d.webp,96c771cc9ca746daaea2b97aa1b5d860.webp,74f5971823f04531a7c89f75d9dfcea6.webp"],
+["Mali-Uroob","/post/malayalam-font-mali-uroob","d5c009f48e3d4e23a2ed574232a4fed0.webp,cd77d536804c4cceaa3d01ce867f3f69.webp,ad7726393dd5495bb364d1b0feb5331a.webp,14736ca14b2547f1aea9e986781f6302.webp"],
+["Manjari (മഞ്ജരി)","/post/malayalam-free-font-manjari","a2b94f0f99a04be5a484d55bfc695b6f.webp,ab74af9b0853488aa30a8bdb54bd6674.webp,d8525f9705f64526ade2f4b0aeffcdac.webp,0d73cbaea65949218289c5efbc2992a7.webp,0a064a7cf1b74b4db9544c71dcc513ba.webp,bcbb99119f6b44ab9a5595854a39fae8.png","7bcaae16a8304204abdf6055382f71e5.webp"],
+["Mali-Habeeb (Jelebi)","/post/malayalam-font-mali-habeeb-jelebi-font","67e25b91936f474f853e7d3ac7efb2c8.webp,0032162258434c7ca20ac819c1ec7e88.webp,4e44f4c4d56148e9902074c5b56e47f4.webp,77387f91d09a4c28abb67ac5349a832e.webp,174539437aaa4aa2b02a9850213745be.webp"],
+["Amma (അമ്മ)","/post/malayalam-font-amma-free-download","55a1125e82a74360b8856d8d0327dcf4.webp,65983a0783c84bf68c58284949f325a4.webp,0af047bc0302484ea66e1308cd0b61b8.webp,4ac98234118b403c862bd93c3a45a9f6.webp,113e40f7c6dd4c789ffaa858499e6774.webp"],
+["Chingam (ചിങ്ങം)","/post/malayalam-free-font-chingam","14905e5b371b40589309d1a22c1156dd.webp,ed57b4a0771e4f2dbb0b4db7a63298c0.webp,ebf3fbd57f624714bea311da292de1ec.webp,661800b934474341a2b4e1b7bc725df4.webp,eba4d5bb04a84a1ab4e951ad4ba3d26a.webp"],
+["Swasam (ശ്വാസം)","/post/malayalam-font-swasam","efc537d9eb4044c0b5e145fccf7ef415.webp,9e57451b85f44c57a9dc5134f0f89d75.jpg,6260ce3ce1914dc38cf3e8315f1c520b.jpg,38d990538b3f4c9e84d525a126982686.jpg,3280d3e9db41479d85fada7c3b7e586d.jpg,814105da97f9481fbd32723c1a6e82c1.jpg,c4453efcfaea4b94a59de3e0709c66fd.webp"],
+["Chilanka (handwritten)","/post/malayalam-free-font-chilanka","542fd9f9f1fa4a9e996dfba0df7720d2.jpg,02fa72bf93f1451085663836544e3aaf.jpg"],
+["Nupuram (നൂപുരം)","/post/പ-ത-യ-മലയ-ള-ഫ-ണ-ട-malayalam-free-font-nupuram","1b90dd96daef4ebf8a72e6bf56447f91.webp,842edcc8a3d6477d800870bca75b83b4.webp,611c83f2e3ab4917bfeaf7533b2e2d8d.webp,878793431c2849a499f3a9c8b601425e.webp,0e92dcd3bc244dce9d936ebc04c714d0.webp"],
+["Karuna (കരുണ)","/post/malayalam-free-font-karuna","1ab82c15162241c3951c9c99831d429c.jpg,5bfcea2111764b2c9beb2cdb88362646.jpg,59e8a725f4074c43991e098cd386a47d.jpg"],
+["Anek (അനേക്)","/post/malayalam-unicode-font-anek","f1ca4211c403486fbb2a9ae059324ce4.jpg,5e823e83c75e41f58976295e07857543.jpg,8e708238e44c4e1e8e4cb89c0da22d5c.jpg,392f167bf94b423580234b6d959ccc87.jpg,d85165287fcf4538ad0fe7fed3f9c0b7.jpg,b4a437e3dee144279bfee40c93b55cb6.jpg,68d6c7a5e4ba4f749d729bc94b50cf9b.jpg,3c62caf0dbcc49c1a38fb90fc2277e7f.png"]
+];
+C.forEach(c=>{c[2]=c[2].split(",");});
+const BASE="https://www.baijudesign.com",MAXW=300;
+const $=id=>document.getElementById(id);
+const wix=(h,fit)=>{const m=h.match(/^(.+)\.(\w+)$/),id="ea70b0_"+m[1]+"~mv2."+m[2];
+  return fit?`https://static.wixstatic.com/media/${id}/v1/fit/w_420,h_420,q_80/f.${m[2]}`:`https://static.wixstatic.com/media/${id}`;};
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=no;i.src=u;});
+
+// ---- font-shape features (pure functions on grayscale arrays) ----
+function otsuInk(g,n){
+  const hs=new Array(256).fill(0);for(let i=0;i<n;i++)hs[g[i]|0]++;
+  let sum=0;for(let t=0;t<256;t++)sum+=t*hs[t];
+  let wb=0,sb=0,best=-1,th=128;
+  for(let t=0;t<256;t++){wb+=hs[t];if(!wb)continue;const wf=n-wb;if(!wf)break;sb+=t*hs[t];
+    const mb=sb/wb,mf=(sum-sb)/wf,v=wb*wf*(mb-mf)*(mb-mf);if(v>best){best=v;th=t;}}
+  let dark=0;for(let i=0;i<n;i++)if(g[i]<=th)dark++;
+  const inkDark=dark<n/2,ink=new Uint8Array(n);
+  for(let i=0;i<n;i++)ink[i]=((g[i]<=th)===inkDark)?1:0;
+  return ink;
+}
+function edt(ink,w,h){ // squared->euclidean distance of ink pixels to nearest background
+  const INF=1e20,f=new Float64Array(Math.max(w,h)),d=new Float64Array(Math.max(w,h)),v=new Int32Array(Math.max(w,h)),z=new Float64Array(Math.max(w,h)+1);
+  const g=new Float64Array(w*h);for(let i=0;i<w*h;i++)g[i]=ink[i]?INF:0;
+  const pass=(len,get,set)=>{
+    for(let q=0;q<len;q++)f[q]=get(q);
+    let k=0;v[0]=0;z[0]=-INF;z[1]=INF;
+    for(let q=1;q<len;q++){
+      let s;
+      while(true){const p=v[k];s=((f[q]+q*q)-(f[p]+p*p))/(2*q-2*p);if(s<=z[k]&&k>0)k--;else break;}
+      if(s<=z[k]&&k===0){v[0]=q;z[0]=-INF;z[1]=INF;}
+      else{k++;v[k]=q;z[k]=s;z[k+1]=INF;}
+    }
+    k=0;for(let q=0;q<len;q++){while(z[k+1]<q)k++;const p=v[k];d[q]=(q-p)*(q-p)+f[p];}
+    for(let q=0;q<len;q++)set(q,d[q]);
+  };
+  for(let x=0;x<w;x++)pass(h,y=>g[y*w+x],(y,val)=>{g[y*w+x]=val;});
+  for(let y=0;y<h;y++)pass(w,x=>g[y*w+x],(x,val)=>{g[y*w+x]=val;});
+  const out=new Float32Array(w*h);for(let i=0;i<w*h;i++)out[i]=ink[i]?Math.sqrt(g[i]):0;return out;
+}
+function ridge(dt,ink,w,h){ // distance values at local maxima inside ink (stroke half-widths)
+  const r=[];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!ink[i])continue;const c=dt[i];let ok=true;
+    for(let dy=-1;dy<=1&&ok;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,xx=x+dx;if(yy<0||xx<0||yy>=h||xx>=w)continue;if(dt[yy*w+xx]>c){ok=false;break;}}
+    if(ok)r.push(c);}
+  return r;
+}
+function pct(arr,p){if(!arr.length)return 0;const a=Float64Array.from(arr).sort();const k=(a.length-1)*p/100,f=Math.floor(k),c=Math.min(f+1,a.length-1);return a[f]+(a[c]-a[f])*(k-f);}
+function resizeGray(g,w,h,nw,nh){
+  const o=new Float32Array(nw*nh),sx=w/nw,sy=h/nh;
+  if(nw<=w&&nh<=h){ // area average
+    for(let y=0;y<nh;y++){const y0=Math.floor(y*sy),y1=Math.max(y0+1,Math.min(h,Math.ceil((y+1)*sy)));
+      for(let x=0;x<nw;x++){const x0=Math.floor(x*sx),x1=Math.max(x0+1,Math.min(w,Math.ceil((x+1)*sx)));let s=0,c=0;
+        for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){s+=g[yy*w+xx];c++;}o[y*nw+x]=s/c;}}
+  }else{ // bilinear
+    for(let y=0;y<nh;y++){const fy=Math.min(h-1,Math.max(0,(y+.5)*sy-.5)),y0=Math.floor(fy),y1=Math.min(h-1,y0+1),ty=fy-y0;
+      for(let x=0;x<nw;x++){const fx=Math.min(w-1,Math.max(0,(x+.5)*sx-.5)),x0=Math.floor(fx),x1=Math.min(w-1,x0+1),tx=fx-x0;
+        o[y*nw+x]=(g[y0*w+x0]*(1-tx)+g[y0*w+x1]*tx)*(1-ty)+(g[y1*w+x0]*(1-tx)+g[y1*w+x1]*tx)*ty;}}
+  }
+  return o;
+}
+function runsHist(ink,w,h,sw){
+  const cuts=[1,2,3,5,8,13,21],out=[];
+  for(const horiz of [true,false]){
+    const hs=new Array(8).fill(0);let n=0;const A=horiz?h:w,B=horiz?w:h;
+    for(let a=0;a<A;a++){let r=0;for(let b=0;b<=B;b++){const on=b<B&&(horiz?ink[a*w+b]:ink[b*w+a]);
+      if(on)r++;else if(r){const L=r/sw;let k=0;while(k<7&&L>=cuts[k])k++;hs[k]++;n++;r=0;}}}
+    for(let k=0;k<8;k++)out.push(hs[k]/Math.max(n,1));
+  }
+  return out;
+}
+const FDIM=46;
+// g: Float32Array/Uint8 grayscale, w,h  -> feature vector (length FDIM)
+function fontFeatures(g,w,h){
+  const n=w*h;let ink=otsuInk(g,n),inkN=0;for(let i=0;i<n;i++)inkN+=ink[i];
+  if(inkN<50||inkN>n-50)return new Array(FDIM).fill(0);
+  const dt=edt(ink,w,h),rd=ridge(dt,ink,w,h);
+  const sw=Math.max(1,2*pct(rd,50)),s=Math.min(4/sw,2);
+  const nw=Math.max(8,Math.round(w*s)),nh=Math.max(8,Math.round(h*s));
+  const g2=resizeGray(g,w,h,nw,nh),n2=nw*nh,ink2=otsuInk(g2,n2);
+  // orientation histogram
+  const ob=new Array(16).fill(0);let mmax=0;const mag=new Float32Array(n2),ang=new Float32Array(n2);
+  for(let y=1;y<nh-1;y++)for(let x=1;x<nw-1;x++){const i=y*nw+x;
+    const gx=g2[i-nw+1]+2*g2[i+1]+g2[i+nw+1]-g2[i-nw-1]-2*g2[i-1]-g2[i+nw-1];
+    const gy=g2[i+nw-1]+2*g2[i+nw]+g2[i+nw+1]-g2[i-nw-1]-2*g2[i-nw]-g2[i-nw+1];
+    const m=Math.hypot(gx,gy);mag[i]=m;let a=Math.atan2(gy,gx);if(a<0)a+=Math.PI;if(a>=Math.PI)a-=Math.PI;ang[i]=a;if(m>mmax)mmax=m;}
+  let os=0;for(let i=0;i<n2;i++)if(mag[i]>0.25*mmax&&mmax>0){const k=Math.min(15,(ang[i]/Math.PI*16)|0);ob[k]+=mag[i];os+=mag[i];}
+  const orient=ob.map(v=>Math.sqrt(v/Math.max(os,1e-9)));
+  // edge-pattern histogram on the ink mask
+  const kh=new Array(10).fill(0);let ke=0;
+  const at=(y,x)=>(y<0||x<0||y>=nh||x>=nw)?0:ink2[y*nw+x];
+  const ring=[[-1,-1],[-1,0],[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1]],bits=new Array(8);
+  for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){const c=at(y,x);
+    const dil=c||at(y-1,x)||at(y+1,x)||at(y,x-1)||at(y,x+1),ero=c&&at(y-1,x)&&at(y+1,x)&&at(y,x-1)&&at(y,x+1);
+    if(!!dil===!!ero)continue;
+    let ones=0;for(let k=0;k<8;k++){bits[k]=at(y+ring[k][0],x+ring[k][1])>=c?1:0;ones+=bits[k];}
+    let tr=0;for(let k=0;k<8;k++)if(bits[k]!==bits[(k+7)%8])tr++;
+    kh[tr<=2?ones:9]++;ke++;}
+  const lbp=kh.map(v=>v/Math.max(ke,1));
+  const rl=runsHist(ink2,nw,nh,4);
+  const dt2=edt(ink2,nw,nh),rd2=ridge(dt2,ink2,nw,nh);
+  let mean=0;for(const v of rd2)mean+=v;mean=rd2.length?mean/rd2.length:1;let sd=0;for(const v of rd2)sd+=(v-mean)*(v-mean);sd=rd2.length?Math.sqrt(sd/rd2.length):0;
+  const st=rd2.length>5?[sd/Math.max(mean,1e-6),pct(rd2,90)/Math.max(pct(rd2,50),1e-6)]:[0,1];
+  let ink2N=0;for(let i=0;i<n2;i++)ink2N+=ink2[i];
+  return [...orient,...lbp,...rl,...st,ink2N/n2*4,Math.log(sw/h*100)];
+}
+
+const LIBV="v4";
+function grayOf(src,maxSide){
+  const W=src.width,H=src.height,k=Math.min(1,maxSide/Math.max(W,H)),w=Math.max(8,Math.round(W*k)),h=Math.max(8,Math.round(H*k));
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d",{willReadFrequently:true});
+  x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(src,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);
+  for(let i=0;i<g.length;i++)g[i]=.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2];
+  return{g,w,h};
+}
+function cropG(o,x0,y0,x1,y1){const w=x1-x0,h=y1-y0,g=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)g[y*w+x]=o.g[(y0+y)*o.w+x0+x];return{g,w,h};}
+function features(src){const o=grayOf(src,360);return fontFeatures(o.g,o.w,o.h);}
+// A blog graphic is indexed as the whole picture plus three horizontal bands, so a small crop of letters can match a part of it.
+function featWindows(src){const o=grayOf(src,360),out=[fontFeatures(o.g,o.w,o.h)];
+  for(let i=0;i<3;i++){const c=cropG(o,0,Math.floor(i*o.h/3),o.w,Math.floor((i+1)*o.h/3));out.push(fontFeatures(c.g,c.w,c.h));}
+  return out;}
+
+const IDX=[];let mu,sd;
+const nap=()=>new Promise(r=>setTimeout(r,0));
+function finish(fail){
+  const D=IDX[0].f.length;mu=new Array(D).fill(0);sd=new Array(D).fill(0);
+  IDX.forEach(r=>r.f.forEach((v,i)=>mu[i]+=v/IDX.length));
+  IDX.forEach(r=>r.f.forEach((v,i)=>sd[i]+=(v-mu[i])**2/IDX.length));
+  sd=sd.map(v=>Math.sqrt(v)||1);IDX.forEach(r=>r.z=r.f.map((v,i)=>(v-mu[i])/sd[i]));
+  const im=C.reduce((t,c)=>t+c[2].length,0);
+  $("status").textContent="Ready. Upload an image to begin.";
+}
+async function build(){
+  const sig=LIBV+"|"+C.length+"|"+C.reduce((t,c)=>t+c[2].length,0)+"|"+C[0][2][0];
+  try{const c=JSON.parse(localStorage.getItem("ffLib")||"null");
+    if(c&&c.sig===sig){c.rows.forEach(r=>IDX.push({ci:r[0],url:wix(r[1],true),h:r[1],f:r[2]}));finish(0);return;}}catch(e){}
+  const jobs=[];C.forEach((c,ci)=>c[2].forEach(h=>jobs.push([ci,h])));
+  let done=0,fail=0;const q=jobs.slice();
+  await Promise.all(Array.from({length:6},async()=>{
+    while(q.length){const [ci,h]=q.shift();
+      try{let im;try{im=await load(wix(h,true));}catch(e){im=await load(wix(h,false));}
+        await nap();featWindows(im).forEach(f=>IDX.push({ci,url:wix(h,true),h,f}));}catch(e){fail++;}
+      done++;$("status").textContent="Preparing the font library (first visit only)…";}
+  }));
+  if(!IDX.length){$("status").textContent="Could not load the font images from baijudesign.com. Check your internet connection and reload.";return;}
+  finish(fail);
+  if(!fail){try{localStorage.setItem("ffLib",JSON.stringify({sig,rows:IDX.map(r=>[r.ci,r.h,r.f.map(v=>Math.round(v*1e4)/1e4)])}));}catch(e){}}
+}
+function search(im){
+  const z=features(im).map((v,i)=>(v-mu[i])/sd[i]),D=z.length,per={};
+  IDX.forEach(r=>{let s=0;for(let i=0;i<D;i++)s+=(z[i]-r.z[i])**2;
+    if(!per[r.ci]||s<per[r.ci].s)per[r.ci]={s,url:r.url};});
+  const out=Object.entries(per).map(([ci,v])=>({ci:+ci,url:v.url,p:Math.round(100*Math.exp(-v.s/(2*D)))}));
+  out.sort((a,b)=>b.p-a.p);return out.slice(0,6);
+}
+function show(list){
+  $("rh").hidden=false;const box=$("res");box.innerHTML="";
+  list.forEach(r=>{const c=C[r.ci],el=document.createElement("div");el.className="card";
+    const im=document.createElement("img");im.src=r.url;im.alt=c[0];el.appendChild(im);
+    const b=document.createElement("div"),a=document.createElement("a");
+    a.href=BASE+encodeURI(c[1]);a.target="_blank";a.rel="noopener";a.textContent=c[0];b.appendChild(a);
+    const p=document.createElement("div");p.className="pct";p.textContent=`Similarity ${r.p}%`;b.appendChild(p);
+    const bar=document.createElement("div");bar.className="bar";bar.innerHTML=`<i style="width:${r.p}%"></i>`;b.appendChild(bar);
+    el.appendChild(b);box.appendChild(el);});
+}
+
+/* ---- automatic text-area detection (runs in the visitor's browser) ---- */
+const DET_MAX=900;
+function detectTextAreas(src){
+  const k=Math.min(1,DET_MAX/Math.max(src.width,src.height)),w=Math.max(8,Math.round(src.width*k)),h=Math.max(8,Math.round(src.height*k));
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d",{willReadFrequently:true});
+  x.drawImage(src,0,0,w,h);const d=x.getImageData(0,0,w,h).data,n=w*h;
+  // per-channel integral images for a local background colour
+  const IW=w+1,I=[new Float64Array(IW*(h+1)),new Float64Array(IW*(h+1)),new Float64Array(IW*(h+1))];
+  for(let y=0;y<h;y++){let r0=0,g0=0,b0=0;for(let xx=0;xx<w;xx++){const i=4*(y*w+xx);r0+=d[i];g0+=d[i+1];b0+=d[i+2];
+    const j=(y+1)*IW+xx+1,t=y*IW+xx+1;I[0][j]=I[0][t]+r0;I[1][j]=I[1][t]+g0;I[2][j]=I[2][t]+b0;}}
+  const rad=Math.max(6,Math.round(Math.max(w,h)*0.03));
+  const mask=new Uint8Array(n);
+  for(let y=0;y<h;y++){const y0=Math.max(0,y-rad),y1=Math.min(h-1,y+rad);
+    for(let xx=0;xx<w;xx++){const x0=Math.max(0,xx-rad),x1=Math.min(w-1,xx+rad);const cnt=(y1-y0+1)*(x1-x0+1);
+      const f=c=>(I[c][(y1+1)*IW+x1+1]-I[c][y0*IW+x1+1]-I[c][(y1+1)*IW+x0]+I[c][y0*IW+x0])/cnt;
+      const i=4*(y*w+xx),dr=d[i]-f(0),dg=d[i+1]-f(1),db=d[i+2]-f(2);
+      mask[y*w+xx]=(dr*dr+dg*dg+db*db)>55*55?1:0;}}
+  // close: join letters into words and lines
+  const rx=Math.max(2,Math.round(w*0.012)),ry=2;
+  const tmp=new Uint8Array(n),cl=new Uint8Array(n);
+  for(let y=0;y<h;y++){let c=0;for(let xx=0;xx<w+rx;xx++){
+    if(xx<w){c+=mask[y*w+xx];}if(xx-2*rx-1>=0&&xx-2*rx-1<w){c-=mask[y*w+xx-2*rx-1];}
+    if(xx-rx>=0&&xx-rx<w)tmp[y*w+xx-rx]=c>0?1:0;}}
+  for(let xx=0;xx<w;xx++){let c=0;for(let y=0;y<h+ry;y++){
+    if(y<h)c+=tmp[y*w+xx];if(y-2*ry-1>=0&&y-2*ry-1<h)c-=tmp[(y-2*ry-1)*w+xx];
+    if(y-ry>=0&&y-ry<h)cl[(y-ry)*w+xx]=c>0?1:0;}}
+  // connected components
+  const lab=new Int32Array(n);let nl=0;const boxes=[];const stack=[];
+  for(let s0=0;s0<n;s0++){if(!cl[s0]||lab[s0])continue;nl++;
+    let minx=w,miny=h,maxx=0,maxy=0,cnt=0,ink=0;stack.push(s0);lab[s0]=nl;
+    while(stack.length){const p=stack.pop();const py=(p/w)|0,px=p-py*w;cnt++;if(mask[p])ink++;
+      if(px<minx)minx=px;if(px>maxx)maxx=px;if(py<miny)miny=py;if(py>maxy)maxy=py;
+      if(px>0&&cl[p-1]&&!lab[p-1]){lab[p-1]=nl;stack.push(p-1);}
+      if(px<w-1&&cl[p+1]&&!lab[p+1]){lab[p+1]=nl;stack.push(p+1);}
+      if(py>0&&cl[p-w]&&!lab[p-w]){lab[p-w]=nl;stack.push(p-w);}
+      if(py<h-1&&cl[p+w]&&!lab[p+w]){lab[p+w]=nl;stack.push(p+w);}}
+    const bw=maxx-minx+1,bh=maxy-miny+1,area=bw*bh;
+    if(bh<h*0.012||bh>h*0.3||bw<w*0.03)continue;
+    if(bw>w*0.95&&bh>h*0.6)continue;
+    const dens=ink/area;if(dens<0.08||dens>0.85)continue;
+    boxes.push({x:minx,y:miny,w:bw,h:bh,score:ink});}
+  boxes.sort((a,b)=>b.score-a.score);
+  // drop boxes that sit inside a bigger accepted box
+  const keep=[];for(const b of boxes){if(keep.some(o=>b.x>=o.x-2&&b.y>=o.y-2&&b.x+b.w<=o.x+o.w+2&&b.y+b.h<=o.y+o.h+2))continue;keep.push(b);if(keep.length>=12)break;}
+  return{w,h,boxes:keep};
+}
+let AUTO=null;
+function clearHits(){document.querySelectorAll("#stage .hit").forEach(e=>e.remove());}
+function selectAuto(i){
+  const q=$("query");if(!AUTO||!AUTO.boxes[i])return;
+  const sc=q.clientWidth/AUTO.w,b=AUTO.boxes[i],pad=4;
+  R={x:Math.max(0,b.x*sc-pad),y:Math.max(0,b.y*sc-pad),w:Math.min(q.clientWidth,b.w*sc+2*pad),h:Math.min(q.clientHeight,b.h*sc+2*pad)};
+  drawSel();
+  document.querySelectorAll("#stage .hit").forEach((e,j)=>e.classList.toggle("on",j===i));
+}
+function showAuto(){
+  clearHits();if(!AUTO)return;const q=$("query"),st=$("stage");
+  const sc=q.clientWidth/AUTO.w;
+  AUTO.boxes.forEach((b,i)=>{const e=document.createElement("div");e.className="hit";
+    e.style.left=(b.x*sc)+"px";e.style.top=(b.y*sc)+"px";e.style.width=(b.w*sc)+"px";e.style.height=(b.h*sc)+"px";
+    e.addEventListener("pointerdown",ev=>{ev.stopPropagation();ev.preventDefault();selectAuto(i);});
+    st.appendChild(e);});
+  if(AUTO.boxes.length){selectAuto(0);$("status").textContent="Text areas found. Tap a highlighted area to choose it, then press Search.";}
+  else{$("status").textContent="No text area found automatically. Drag a box around the word, then press Search.";}
+}
+function autoDetect(){
+  if(!cur)return;
+  try{AUTO=detectTextAreas(cur);}catch(e){AUTO=null;}
+  showAuto();
+}
+
+let cur=null,R=null;
+function drawSel(){const q=$("query"),e=$("sel");
+  if(!R){e.style.display="none";return;}
+  e.style.display="block";e.style.left=R.x+"px";e.style.top=R.y+"px";e.style.width=R.w+"px";e.style.height=R.h+"px";}
+function fullSel(){const q=$("query");R={x:0,y:0,w:q.clientWidth,h:q.clientHeight};drawSel();}
+async function handle(file){
+  if(!file||!file.type.startsWith("image/"))return;
+  if(!IDX.length){$("status").textContent="Still preparing the library – try again in a moment.";return;}
+  const u=URL.createObjectURL(file);
+  try{cur=await load(u);}catch(e){$("status").textContent="That image could not be read. Try a PNG or JPG.";return;}
+  $("res").innerHTML="";$("rh").hidden=true;
+  const q=$("query");q.onload=()=>{fullSel();autoDetect();};q.src=u;$("crop").hidden=false;
+  $("status").textContent="Drag a box around the word, then press Search.";
+  setTimeout(()=>$("crop").scrollIntoView({behavior:"smooth",block:"start"}),60);
+}
+(function(){const st=$("stage");let a=null;
+  const pos=e=>{const r=$("query").getBoundingClientRect();
+    return{x:Math.min(Math.max(e.clientX-r.left,0),r.width),y:Math.min(Math.max(e.clientY-r.top,0),r.height)};};
+  st.addEventListener("pointerdown",e=>{a=pos(e);st.setPointerCapture(e.pointerId);R={x:a.x,y:a.y,w:0,h:0};drawSel();});
+  st.addEventListener("pointermove",e=>{if(!a)return;const p=pos(e);
+    R={x:Math.min(a.x,p.x),y:Math.min(a.y,p.y),w:Math.abs(p.x-a.x),h:Math.abs(p.y-a.y)};drawSel();});
+  st.addEventListener("pointerup",()=>{a=null;if(R&&(R.w<12||R.h<12))fullSel();});
+})();
+$("all").onclick=fullSel;
+$("go").onclick=()=>{
+  if(!cur)return;
+  if(!R||R.w<8||R.h<8)fullSel();const q=$("query"),k=cur.width/q.clientWidth;
+  const sx=Math.round(R.x*k),sy=Math.round(R.y*k),sw=Math.max(8,Math.round(R.w*k)),sh=Math.max(8,Math.round(R.h*k));
+  const c=document.createElement("canvas");c.width=sw;c.height=sh;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,sw,sh);x.drawImage(cur,sx,sy,sw,sh,0,0,sw,sh);
+  show(search(c));$("status").textContent="Closest matches for the selected part:";
+  $("rh").scrollIntoView({behavior:"smooth",block:"start"});
+};
+const drop=$("drop"),fi=$("file");
+drop.onclick=()=>fi.click();
+drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fi.click();}};
+fi.onchange=()=>handle(fi.files[0]);
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>handle(e.dataTransfer.files[0]));
+document.addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])][0];if(f)handle(f);});
+build();
+
+// Page extras: live numbers and "new in the library" strip, both computed from the catalog above.
+(function(){
+  const box=$("recent");
+  C.slice(0,4).forEach(c=>{
+    const a=document.createElement("a");a.className="rc";a.href=BASE+encodeURI(c[1]);a.target="_blank";a.rel="noopener";
+    const i=document.createElement("img");i.loading="lazy";i.alt=c[0];i.src=wix(c[2][0],true);
+    const d=document.createElement("div");d.textContent=c[0];
+    a.appendChild(i);a.appendChild(d);box.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
